@@ -175,7 +175,8 @@ def main(args, configs):
                 # preds_T2  = MODELs['T2'] (Image_T2 , Posit).cpu()
                 # preds_ADC = MODELs['ADC'](Image_ADC, Posit).cpu()
                 # preds_DWI = MODELs['DWI'](Image_DWI, Posit).cpu()
-                preds_MP  = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI).cpu()
+                preds_MP, _features_MP = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI)
+                preds_MP = preds_MP.cpu()
         
             Label_argmax = Label.argmax(axis=1).unsqueeze(1)
             val_loss += criterion_trn(preds_MP, Label_argmax).item()

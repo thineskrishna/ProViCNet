@@ -138,8 +138,8 @@ def OneBatchTraining_fusion(Tokens_T2, Tokens_ADC, Tokens_DWI, Label, MODEL_Fusi
     Returns: The loss value for the current training batch.
     '''
     # Forward pass
-    preds = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI)
-    
+    preds, _features = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI)
+
     # Convert labels to the categorical format
     Label_argmax = Label.argmax(axis=1).unsqueeze(1)
     loss = criterion(preds, Label_argmax)
@@ -187,7 +187,7 @@ def OneBatchInference_fusion(Tokens_T2, Tokens_ADC, Tokens_DWI, Label, MODEL_Fus
     Returns: list: A list containing the loss value followed by the mean Dice scores for each class.
     """
     with torch.no_grad():  # Disables gradient calculation to save memory and computations
-        preds = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI)
+        preds, _features = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI)
         # Compute loss
         Label_argmax = Label.argmax(axis=1).unsqueeze(1)
         loss = criterion(preds, Label_argmax)

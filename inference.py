@@ -50,7 +50,7 @@ def main(args):
     for sample_idx in tqdm(range(len(TEST_GENERATORs['TRUS']))):
         # Data load T2, ADC, DWI with 3-consecutive slices, and Segmentation Labels, and axial-position information
         Image_T2, Image_ADC, Image_DWI, Posit, Label = ProViCNet_data_preparation(sample_idx, args, TEST_GENERATORs, modality='TRUS')
-        preds_T2_softmax, preds_ADC_softmax, preds_DWI_softmax, preds_MP_softmax = \
+        preds_T2_softmax, preds_ADC_softmax, preds_DWI_softmax, preds_MP_softmax, features_MP = \
             ProViCNet_Inference(Image_T2, Image_ADC, Image_DWI, Posit, args, MODELs, MODEL_Fusion)
 
         os.makedirs(args.save_folder, exist_ok=True)

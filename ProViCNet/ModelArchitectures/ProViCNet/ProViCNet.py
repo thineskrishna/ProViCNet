@@ -908,9 +908,12 @@ class FusionModalities(nn.Module):
         T2W_map = self.Stream_T2W(token_T2W)
         ADC_map = self.Stream_ADC(token_ADC)
         DWI_map = self.Stream_DWI(token_DWI)
-        Fusion_map = torch.cat((T2W_map, ADC_map, DWI_map), dim=1)
-        Fusion_map = self.FusionSegmentation(Fusion_map)
-        return Fusion_map
+        # Existing ProViCNet fusion network
+        features = torch.cat((T2W_map, ADC_map, DWI_map), dim=1)  # penultimate fused feature map
+
+        # Original segmentation pathway
+        segmentation = self.FusionSegmentation(features)
+        return segmentation, features
     
 
 # Complex MODEL_Fusion

@@ -84,7 +84,9 @@ def ProViCNet_Inference(Image_T2, Image_ADC, Image_DWI, Posit, args, MODELs, MOD
         preds_T2  = MODELs['T2'] (Image_T2 , Posit).cpu() ## Output from T2 model
         preds_ADC = MODELs['ADC'](Image_ADC, Posit).cpu() ## Output from ADC model
         preds_DWI = MODELs['DWI'](Image_DWI, Posit).cpu() ## Output from DWI model
-        preds_MP  = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI).cpu() ## Output from mpMRI model
+        preds_MP, features_MP  = MODEL_Fusion(Tokens_T2, Tokens_ADC, Tokens_DWI) ## Output from mpMRI model
+        preds_MP = preds_MP.cpu()
+        features_MP = features_MP.cpu()
 
     preds_T2_softmax = torch.softmax(preds_T2, dim=1)
     preds_ADC_softmax = torch.softmax(preds_ADC, dim=1)
@@ -104,7 +106,7 @@ def ProViCNet_Inference(Image_T2, Image_ADC, Image_DWI, Posit, args, MODELs, MOD
     
         
 
-    return preds_T2_softmax, preds_ADC_softmax, preds_DWI_softmax, preds_MP_softmax
+    return preds_T2_softmax, preds_ADC_softmax, preds_DWI_softmax, preds_MP_softmax, features_MP
 
 
 def visualize_max_cancer(Image_T2, Image_ADC, Image_DWI, Label,

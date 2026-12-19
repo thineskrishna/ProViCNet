@@ -108,9 +108,14 @@ def main(args):
         Image_T2, Image_ADC, Image_DWI, Posit, Label = ProViCNet_data_preparation(
             sample_idx, args, TEST_GENERATORs)
         
-        preds_T2_softmax, preds_ADC_softmax, preds_DWI_softmax, preds_MP_softmax = ProViCNet_Inference(
+        preds_T2_softmax, preds_ADC_softmax, preds_DWI_softmax, preds_MP_softmax, features_MP = ProViCNet_Inference(
             Image_T2, Image_ADC, Image_DWI, Posit, args, MODELs, MODEL_Fusion, args.only_csPCa)
         patient_ID = os.path.basename(TEST_GENERATORs['T2'].imageFileName[sample_idx]).split('_t2')[0]
+
+        # Penultimate fused feature map (pre-segmentation-head), one [384, H/4, W/4] map per
+        # slice -- saved so downstream notebooks/analysis can load it without re-running inference.
+        features_filename_mpMRI = os.path.join(args.save_folder, f'{patient_ID}_ProViCNet_mpMRI_features.pt')
+        torch.save(features_MP, features_filename_mpMRI)
         
         # Save predicted probability maps (using channel 2).
         prob_filename_T2    = os.path.join(args.save_folder, f'{patient_ID}_ProViCNet_T2_probability.nii.gz')
